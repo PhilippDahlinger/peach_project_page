@@ -29,7 +29,6 @@
     { "imports": { "three": "./static/js/vendor/three.module.min.js" } }
   </script>
   <script defer src="static/js/main.js"></script>
-  <script type="module" src="static/js/scene-viewer.js"></script>
   <script type="module" src="static/js/tau-viewer.js"></script>
 </head>
 <body>
@@ -346,42 +345,6 @@
       <div class="legend" id="rw-legend"></div>
       <div id="rw-plot" class="plot"></div>
       <p class="callout" id="rw-callout">At maximal stretching (<i>t</i>&nbsp;=&nbsp;0.2&nbsp;s), PEACH's error is <b>45% lower than the Oracle's</b> (measured and literature material parameters) and <b>59% lower than No Context's</b>. All methods predict the free fall well, but the baselines deteriorate once the ball hits the sheet.</p>
-    </div>
-
-    <!-- 3D viewer -->
-    <div class="card viewer-card" id="viewer3d">
-      <div class="player-head">
-        <h3>Explore in 3D: predicted mesh vs. observed point cloud</h3>
-        <p class="muted">Drag to orbit, scroll to zoom and right-drag to pan. Both views share one camera and one timeline.</p>
-      </div>
-      <div class="placeholder-banner" id="viewer-banner">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22zm1 15h-2v-2h2zm0-4h-2V9h2z" fill="currentColor"/></svg>
-        <span><b>Preview with placeholder geometry.</b> The real recordings and PEACH predictions will replace this soon.</span>
-      </div>
-      <div class="viewports">
-        <div class="viewport" data-scene="static/data/realworld/peach.json">
-          <div class="vp-label"><span class="swatch" style="--c:var(--m-peach)"></span><span class="vp-name">PEACH (ours)</span></div>
-          <div class="vp-status">Loading…</div>
-        </div>
-        <div class="viewport" data-scene="static/data/realworld/nocontext.json">
-          <div class="vp-label"><span class="swatch" style="--c:var(--m-nocontext)"></span><span class="vp-name">No Context</span></div>
-          <div class="vp-status">Loading…</div>
-        </div>
-      </div>
-      <div class="transport">
-        <button class="icon-btn" id="v3d-play" aria-label="Play">
-          <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor"/></svg>
-          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-        </button>
-        <input type="range" id="v3d-scrub" min="0" max="19" value="6" step="1" aria-label="Time step">
-        <span class="frame-label" id="v3d-time">t = 0.000 s</span>
-      </div>
-      <div class="toggles">
-        <label><input type="checkbox" id="v3d-mesh" checked> Predicted mesh</label>
-        <label><input type="checkbox" id="v3d-wire"> Wireframe</label>
-        <label><input type="checkbox" id="v3d-points" checked> <span class="red">Observed point cloud</span></label>
-        <button class="text-btn" id="v3d-reset">Reset view</button>
-      </div>
     </div>
   </div>
 </section>

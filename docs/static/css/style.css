@@ -378,24 +378,6 @@ table.mini thead th { background: #fbf6f2; font-weight: 600; font-size: 0.8rem; 
 table.mini tr:last-child td, table.mini tr:last-child th { border-bottom: 0; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
 
-.viewer-card { margin-top: 22px; }
-.placeholder-banner {
-  display: flex; gap: 10px; align-items: flex-start; background: #fff7e0; border: 1px solid #f3dc9b; color: #6d5410;
-  border-radius: var(--radius-sm); padding: 9px 12px; font-size: 0.88rem; margin-bottom: 14px;
-}
-.placeholder-banner svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: #c99a15; }
-.viewports { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.viewport {
-  position: relative; aspect-ratio: 16 / 11; border-radius: var(--radius-sm); overflow: hidden;
-  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f3eee9 100%); border: 1px solid var(--line);
-  touch-action: none;
-}
-.viewport canvas { width: 100% !important; height: 100% !important; display: block; }
-.vp-label {
-  position: absolute; left: 10px; top: 10px; z-index: 2; display: flex; align-items: center; gap: 7px;
-  background: rgb(255 255 255 / 0.9); padding: 4px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
-  border: 1px solid var(--line); pointer-events: none;
-}
 .vp-status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-3); font-size: 0.9rem; pointer-events: none; }
 .vp-status:empty { display: none; }
 .toggles { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 10px; font-size: 0.9rem; }
@@ -445,7 +427,7 @@ table.mini tr:last-child td, table.mini tr:last-child th { border-bottom: 0; }
   .card { padding: 16px; }
   .card-img { margin: -16px -16px 14px; height: 110px; }
   .navlinks { gap: 14px; }
-  .steps, .grid-2, .viewports, .spec-tables { grid-template-columns: 1fr; }
+  .steps, .grid-2, .spec-tables { grid-template-columns: 1fr; }
   .step::after { display: none; }
   .video-grid, .video-grid.n2 { grid-template-columns: 1fr 1fr; }
   .video-grid.n1 { grid-template-columns: 1fr; }

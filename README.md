@@ -23,7 +23,6 @@ docs/
   index.html                     page content
   static/css/style.css           styles
   static/js/main.js              video comparison player, charts (data inline), widgets
-  static/js/scene-viewer.js      three.js viewer for the real-world 3D comparison
   static/js/tau-viewer.js        three.js view of the τ explainer (x, deformation, τ·t axes)
   static/js/vendor/              three.js r169 + OrbitControls, CSS2DRenderer (MIT)
   static/images/                 figures exported from the paper, share card, icons
@@ -31,7 +30,6 @@ docs/
   static/fonts/                  self-hosted web fonts
   static/videos/hero/            tightly cropped PEACH clips for the hero strip
   static/videos/sim/<scene>/     <method>.mp4 + .jpg poster (test task 2)
-  static/data/realworld/         3D viewer scenes (<name>.json + <name>.bin)
   static/data/tau_patches.json   precomputed patches/colors for the τ explainer
   static/data/rsa_hexbins.json   latent vs. physical distance hexbins (from the appendix figure)
 tools/
@@ -40,7 +38,6 @@ tools/
   tau_patches.py                 FPS patches + color matching for the τ explainer (numpy, scipy)
   extract_rsa_hexbins.py         hexagons of figures/rsa_distances.pdf -> JSON (pymupdf, matplotlib)
   crop_fig1.py                   Figure 1 -> overview image + step/aux-loss crops (pymupdf, pillow)
-  realworld_scene.py             3D viewer data: placeholder generator + ParaView/XDMF converter
 ```
 
 ## Common updates
@@ -54,30 +51,7 @@ already cites the NeurIPS 2026 paper; add `volume`/`pages` once the proceedings 
 **New version of Figure 1.** `python tools/crop_fig1.py <peach_fig1.pdf>` re-renders `fig1_overview.png` and all
 crops in `static/images/steps/` (currently from `figures/peach_fig1_v5.pdf`).
 
-**Code release.** Replace the disabled `<span class="btn btn-disabled">…Code…</span>` in `docs/index.html` with
-`<a class="btn" href="https://github.com/…">…Code</a>`.
-
-**Real-world 3D data.** The viewer currently shows *placeholder* geometry. To show the real results, export
-the files written by `pc_mango/util/trampoline_real_world_eval/real_world_evaluator.py` (the ones the ParaView
-state loads) for one trial and one method each:
-
-```bash
-pip install numpy meshio h5py
-# which files does my ParaView state use?
-python tools/realworld_scene.py list-pvsm my_state.pvsm
-
-python tools/realworld_scene.py convert \
-    --mesh <vis_dir>/predicted_trajectory.xdmf --pc <vis_dir>/gth_pc.pvd \
-    --label "PEACH (ours)" --name peach --out docs/static/data/realworld
-python tools/realworld_scene.py convert \
-    --mesh <vis_dir_nocontext>/predicted_trajectory.xdmf --pc <vis_dir_nocontext>/gth_pc.pvd \
-    --label "No Context" --name nocontext --out docs/static/data/realworld
-```
-
-`--mesh` expects the merged sheet + ball mesh with the point data `displacement` (and optionally `object_id`),
-`--pc` a `.pvd` series of per-frame point clouds. `--fps 30` sets the time axis (use `--fps 0` to keep the file times).
-The placeholder banner disappears automatically once the scenes are no longer marked as placeholders.
-To regenerate the placeholder: `python tools/realworld_scene.py dummy`.
+**Code.** The Code button in the hero section links to https://github.com/ALRhub/PEACH.
 
 **τ explainer.** `python tools/tau_patches.py` regenerates `docs/static/data/tau_patches.json`: for each of the
 121 slider steps (τ from 0.3 to 3, geometric spacing) it samples 14 patch centers with FPS from a fixed seed point,
